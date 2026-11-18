@@ -1,0 +1,114 @@
+{
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07708961",
+          "briefTitle": "Temozolomide, With or Without WSD0922-FU, for the Treatment of EGFR-Mutant, IDH-Wildtype Glioblastoma"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "startDateStruct": {
+            "date": "2026-08-28"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-26"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Mayo Clinic"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Glioblastoma, IDH-Wildtype"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE2"
+          ],
+          "enrollmentInfo": {
+            "count": 60
+          }
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07909811",
+          "briefTitle": "Novel endOvascular Therapy With beVAcizumab and Cannabinoids for Glioblastoma"
+        },
+        "statusModule": {
+          "overallStatus": "NOT_YET_RECRUITING",
+          "startDateStruct": {
+            "date": "2026-12-01"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-02"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Unity Health Toronto"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "GBM"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE1"
+          ],
+          "enrollmentInfo": {
+            "count": 6
+          }
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05664243",
+          "briefTitle": "A Phase 1b / 2 Drug Resistant Immunotherapy With Activated, Gene Modified Allogeneic or Autologous \u03b3\u03b4 T Cells (DeltEx) in Combination With Maintenance Temozolomide in Subjects With Recurrent or Newly Diagnosed Glioblastoma"
+        },
+        "statusModule": {
+          "overallStatus": "ACTIVE_NOT_RECRUITING",
+          "startDateStruct": {
+            "date": "2023-09-08"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-04"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "In8bio Inc."
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Glioblastoma"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ],
+          "enrollmentInfo": {
+            "count": 4
+          }
+        }
+      }
+    }
+  ],
+  "nextPageToken": "PAGE_2_TOKEN"
+}

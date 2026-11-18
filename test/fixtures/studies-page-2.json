@@ -1,0 +1,83 @@
+{
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07366892",
+          "briefTitle": "Leica Microsystems Sponsored PMCF Study to Collect and Confirm Clinical Data on the Performance of the GLOW400 Device When Used in Accordance With Its Intended Use"
+        },
+        "statusModule": {
+          "overallStatus": "RECRUITING",
+          "startDateStruct": {
+            "date": "2026-04-28"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-03"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "Leica Microsystems (Schweiz) AG"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Suspected Grade III and IV Gliomas Requiring Surgical Intervention",
+            "Neurosurgical Procedure",
+            "Glioma",
+            "Glioblastoma (GBM)"
+          ]
+        },
+        "designModule": {
+          "studyType": "OBSERVATIONAL",
+          "enrollmentInfo": {
+            "count": 37
+          }
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03919071",
+          "briefTitle": "Dabrafenib Combined With Trametinib After Radiation Therapy in Treating Patients With Newly-Diagnosed High-Grade Glioma"
+        },
+        "statusModule": {
+          "overallStatus": "ACTIVE_NOT_RECRUITING",
+          "startDateStruct": {
+            "date": "2020-02-20"
+          },
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-18"
+          }
+        },
+        "sponsorCollaboratorsModule": {
+          "leadSponsor": {
+            "name": "National Cancer Institute (NCI)"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Anaplastic Astrocytoma",
+            "Anaplastic Astrocytoma, Not Otherwise Specified",
+            "Anaplastic Ganglioglioma",
+            "Anaplastic Pleomorphic Xanthoastrocytoma",
+            "Glioblastoma",
+            "Malignant Glioma",
+            "WHO Grade 3 Glioma",
+            "WHO Grade 4 Glioma"
+          ]
+        },
+        "designModule": {
+          "studyType": "INTERVENTIONAL",
+          "phases": [
+            "PHASE2"
+          ],
+          "enrollmentInfo": {
+            "count": 58
+          }
+        }
+      }
+    }
+  ]
+}
