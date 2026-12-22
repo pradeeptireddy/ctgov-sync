@@ -6,9 +6,12 @@ const STATUSES = ["RECRUITING", "NOT_YET_RECRUITING", "ACTIVE_NOT_RECRUITING", "
 const PHASES = ["EARLY_PHASE1", "PHASE1", "PHASE2", "PHASE3", "PHASE4"];
 const EMPTY: Filters = { condition: "", status: "", phase: "" };
 
-// "NOT_YET_RECRUITING" -> "Not yet recruiting"
-const readable = (code: string) =>
-  (code.charAt(0) + code.slice(1).toLowerCase()).replaceAll("_", " ").replace(/phase(\d)/i, "phase $1");
+// "NOT_YET_RECRUITING" -> "Not yet recruiting", "EARLY_PHASE1" -> "Early phase 1"
+const readable = (code: string) => {
+  if (code === "NA") return "Not applicable";
+  const words = code.toLowerCase().replaceAll("_", " ").replace(/phase(\d)/, "phase $1");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+};
 
 type Result = { studies: StoredTrial[]; hasMore: boolean };
 
