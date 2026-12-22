@@ -8,6 +8,7 @@ export type AppDependencies = {
   store: TrialStore;
   runSyncNow: (options: SyncOptions) => Promise<SyncResult>;
   logger?: Logger;
+  webDir?: string; // folder holding the built search screen
 };
 
 const syncRequestSchema = z
@@ -29,9 +30,10 @@ const optionalInt = (value: unknown): number | undefined => {
   return Number.isNaN(number) ? undefined : number;
 };
 
-export function createApp({ store, runSyncNow, logger = silentLogger }: AppDependencies) {
+export function createApp({ store, runSyncNow, logger = silentLogger, webDir }: AppDependencies) {
   const app = express();
   app.use(express.json());
+  if (webDir) app.use(express.static(webDir)); // serves index.html, JavaScript, and CSS
   let syncInProgress = false; // stops two syncs writing at the same time
 
   app.get("/health", (_request, response) => {

@@ -1,0 +1,9 @@
+body { margin: 0; font-family: system-ui, sans-serif; color: #1a2433; background: #f7f8fa; }
+main { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+form, nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 16px; }
+label { display: grid; gap: 4px; font-size: 14px; }
+input, select, button { font: inherit; padding: 6px 10px; }
+table { width: 100%; border-collapse: collapse; background: white; margin-bottom: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid #dde1e7; }
+small { display: block; color: #5b6675; }
+nav { align-items: center; }

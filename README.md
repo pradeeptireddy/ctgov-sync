@@ -12,7 +12,7 @@ Integrations in regulated industries have to be reliable, auditable, and safe to
 - **Client-side rate limiting.** Requests stay within ClinicalTrials.gov's ~50 requests/minute guidance.
 - **Runtime validation.** Each record is checked against a schema. Bad records go to a dead-letter table with the raw payload instead of crashing the run.
 - **Audit trail.** Every change to a trial stores a versioned snapshot, plus a log of every sync run (counts, status, checkpoints).
-- **Tested.** 31 tests cover retries, pagination, idempotency, failure recovery, and the API. CI (continuous integration) runs them on Node 22 and 24.
+- **Tested.** 34 tests cover retries, pagination, idempotency, failure recovery, the API, and the search screen. CI (continuous integration) runs them on Node 22 and 24.
 
 ## Architecture
 
@@ -87,6 +87,27 @@ Logs are structured JSON, one object per line (trimmed here):
 
 Run 2 fetched 11 records instead of 173 and wrote no duplicates.
 
+## Search screen
+
+A React page for searching the synced studies by condition, status, and phase, 25 per page.
+
+```bash
+npm run build && node dist/cli.js serve   # open http://localhost:3000
+npm run dev:web                           # live reload while editing (also run `npm run serve`)
+```
+
+### Load test
+
+Local run on a 2-core Linux machine, 10,000 studies synced with `--condition cancer --max-pages 100`, 10 concurrent connections for 10 seconds, two runs each (`npx autocannon -c 10 -d 10 <url>`):
+
+| `GET /trials?limit=26&offset=0` plus | Requests per second | p99 latency |
+|---|---|---|
+| nothing | 468 to 491 | 33 to 35 ms |
+| `condition=breast` (slowest: text match inside JSON) | 114 to 121 | 125 to 130 ms |
+| `status=RECRUITING&phase=PHASE2` | 579 to 642 | 26 to 29 ms |
+
+p99 means 99 of every 100 requests finished within that time. The load generator ran on the same machine, so these numbers do not include network delay.
+
 ## REST API
 
 | Method and path | What it returns |
@@ -121,7 +142,8 @@ src/
   syncJob.ts      orchestrates one run end to end
   server.ts       Express REST API
   cli.ts          `sync` and `serve` commands
-test/             31 tests + real API fixtures
+web/              React search screen and its 3 tests
+test/             31 service tests + real API fixtures
 ```
 
 ## Libraries used

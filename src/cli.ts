@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { loadConfig } from "./config.js";
 import { ClinicalTrialsClient } from "./ctgovClient.js";
@@ -55,7 +56,9 @@ async function main(): Promise<number> {
     return result.status === "failed" ? 1 : 0;
   }
 
-  const app = createApp({ store, logger, runSyncNow: (options) => runSync(client, store, options, logger) });
+  // Resolves to dist/web whether this file runs from src/ or dist/.
+  const webDir = fileURLToPath(new URL("../dist/web", import.meta.url));
+  const app = createApp({ store, logger, webDir, runSyncNow: (options) => runSync(client, store, options, logger) });
   const port = values.port ? Number(values.port) : config.port;
   app.listen(port, () => logger.info("API listening", { url: `http://localhost:${port}` }));
   return new Promise(() => {}); // keep running until stopped (Ctrl+C)
